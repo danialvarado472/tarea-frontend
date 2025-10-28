@@ -1,0 +1,41 @@
+.categoria-list-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px;
+
+  .categoria-list-item {
+    border-radius: 20px;
+    background: #f7f8f9;
+    box-shadow: 20px 20px 60px #d2d3d4, -20px -20px 60px #ffffff;
+    min-height: 100px;
+    padding: 30px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: 10px 10px 30px #d2d3d4, -10px -10px 30px #ffffff;
+    }
+
+    .title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #222;
+      margin-bottom: 4px;
+    }
+
+    small {
+      color: #555;
+      display: block;
+      line-height: 1.2;
+    }
+
+    .btn {
+      border-radius: 10px;
+      padding: 4px 8px;
+      i {
+        font-size: 12px;
+      }
+    }
+  }
+}

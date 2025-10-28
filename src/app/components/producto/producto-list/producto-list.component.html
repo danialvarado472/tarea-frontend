@@ -1,0 +1,31 @@
+<div class="row producto-list-container">
+  @for (item of productosList; track $index) {
+    <div class="col-12 col-md-3 producto-list-item">
+      <div class="row">
+        <div class="col-8 d-flex flex-column justify-content-center">
+          <p class="title mb-0 fw-semibold">{{ item.nombre }}</p>
+          <small *ngIf="item.precio">₡{{ item.precio | number:'1.2-2' }}</small>
+          <small class="text-muted" *ngIf="item.categoria">
+            {{ item.categoria.nombre }}
+          </small>
+        </div>
+        <div class="col-4 d-flex gap-2 justify-content-end align-items-start">
+          <button
+            type="button"
+            (click)="callEditMethod.emit(item)"
+            class="btn btn-sm btn-success"
+          >
+            <i class="fas fa-pencil-alt"></i>
+          </button>
+          <button
+            type="button"
+            (click)="callDeleteMethod.emit(item)"
+            class="btn btn-sm btn-danger"
+          >
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

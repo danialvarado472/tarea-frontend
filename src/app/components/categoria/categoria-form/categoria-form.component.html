@@ -1,0 +1,41 @@
+<form [formGroup]="form">
+  <div>
+    <h2 class="mb-0">{{ isEdit ? 'Editar Categoría' : 'Agregar Categoría' }}</h2>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="mb-2">
+        <label class="mb-1" for="nombre">Nombre*</label>
+        <input id="nombre" formControlName="nombre" type="text" class="form-control" />
+        @if (form.controls['nombre'].invalid && (form.controls['nombre'].dirty || form.controls['nombre'].touched)) {
+          <p class="text-danger my-1 p-absolute">El nombre es obligatorio</p>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="mb-2">
+        <label class="mb-1" for="descripcion">Descripción</label>
+        <textarea id="descripcion" formControlName="descripcion" class="form-control" rows="3"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12 d-flex justify-content-end mt-3">
+      <div>
+        <button
+          (click)="callSaveMethod.emit(form.value)"
+          [disabled]="form.invalid"
+          class="btn btn-primary"
+          type="button"
+        >
+          {{ isEdit ? 'Actualizar' : 'Guardar Categoría' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</form>
